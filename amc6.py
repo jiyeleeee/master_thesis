@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 class AMC23Evaluator:
     
-    def __init__(self, model_name: str = "Qwen/Qwen3-8B"):
+    def __init__(self, model_name: str = "Qwen/Qwen3-0.6B"):
         """Initializes the evaluator with a specified vLLM model."""
         logger.info(f"Loading model: {model_name}")
         self.model_name = model_name
@@ -35,7 +35,7 @@ class AMC23Evaluator:
             temperature=0.6,
             top_p=0.95,
             top_k=20,
-            max_tokens=8192, 
+            max_tokens=16384, 
             stop=["<|im_end|>", "<|endoftext|>"] # Stop tokens for the Qwen model
         )
         logger.info("Model and tokenizer initialization complete!")
@@ -244,7 +244,7 @@ class AMC23Evaluator:
         example_metadata = []
 
         system_prompt = (
-            "You are a math expert. Solve the following problem step-by-step. "
+            "You are a math expert. Solve the following math problem step by step, efficiently and clearly."
             "First, explain your entire reasoning process inside in between <think> and </think> tags. "
             "After the </think> tag, provide only the final numerical answer with 'Final Answer:"
         )
@@ -331,6 +331,6 @@ class AMC23Evaluator:
         return results
 
 if __name__ == "__main__":
-    evaluator = AMC23Evaluator(model_name="Qwen/Qwen3-8B")
+    evaluator = AMC23Evaluator(model_name="Qwen/Qwen3-0.6B")
     evaluator.evaluate(max_samples=None, batch_size=10)
     
