@@ -14,7 +14,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 class CommonsenseQAEvaluator:
-    def __init__(self, model_name: str = "Qwen/Qwen3-8B"): 
+    def __init__(self, model_name: str = "Qwen/Qwen3-0.6B"): 
         """
         Initializes the CommonsenseQAEvaluator with a specified LLM.
         """
@@ -90,8 +90,9 @@ class CommonsenseQAEvaluator:
         Extracts the final answer (A-E) from the generated text.
         """
         cleaned_text = final_content.replace('**', '').strip()
+        all_matches: List[str] = re.findall(r"(?:Final\s*Answer|Answer|Best\s*Answer|Correct\s*Answer)[:.]?\s*([A-E])", cleaned_text, re.IGNORECASE)
+        #all_matches: List[str] = re.findall(r"(?:Final\s*Answer|Answer)[:.]?\s*([A-E])", cleaned_text, re.IGNORECASE)
 
-        all_matches: List[str] = re.findall(r"(?:Final\s*Answer|Answer)[:.]?\s*([A-E])", cleaned_text, re.IGNORECASE)
         if all_matches:
         # Return the very last match, as it's most likely the intended final answer.
             return all_matches[-1].strip()
@@ -123,7 +124,7 @@ class CommonsenseQAEvaluator:
             'detailed_results': results['detailed_results']
         }
 
-        output_dir = "evaluation_results_commonsense3"
+        output_dir = "evaluation_results_commonsense4"
         os.makedirs(output_dir, exist_ok=True)
         filepath = os.path.join(output_dir, filename)
 
@@ -159,8 +160,16 @@ class CommonsenseQAEvaluator:
             choice_letters = choices_data['label']
             choice_texts = choices_data['text']
 
+            #formatted_choices = "\n".join([f"({label}) {text}" for label, text in zip(choice_letters, choice_texts)])
+            #user_content = f"Question: {question}\n\nPlease Provide the best answer from the following options:\n{formatted_choices}\n\n like 'Final answer: A' with a single letter (A, B, C, D, or E)"
+            
+            #user_content = f"Question: {question}\n\n First, prodvide your step-by-step reasoning, And then After your reasoning, please Conclude and state your answer with 'Final answer: A' with a single letter (A, B, C, D, or E) in the final."
+            #user_content = f"Question: {question}\n\n First, prodvide your step-by-step reasoning and then After your reasoning, Conclude your answer with like 'Final answer: A' with a single letter (A, B, C, D, or E) in the final."
+
             formatted_choices = "\n".join([f"({label}) {text}" for label, text in zip(choice_letters, choice_texts)])
-            user_content = f"Question: {question}\n\nPlease Provide the best answer from the following options:\n{formatted_choices}\n\n like 'Final answer: A' with a single letter (A, B, C, D, or E)"
+            #user_content = f"Question: {question}\n\nPlease provide your step-by-step reasoning within <think>...</think> blocks. After reasoning process,  Have to state not only summarzing together your response but also the best answer like 'Final answer: A' with a single letter (A, B, C, D, or E) from the following options:\n{formatted_choices}\n\n "
+            user_content = f"Question: {question}\n\nPlease provide your step-by-step reasoning within <think>...</think> blocks. After reasoning process,  Have to follow and state not only summarzing your response but also the best answer like 'Final answer: A' with a single letter (A, B, C, D, or E) from the following options:\n{formatted_choices}\n\n "
+
 
             messages = [{"role": "user", "content": user_content}]
             
@@ -232,5 +241,7 @@ class CommonsenseQAEvaluator:
         return {"accuracy": accuracy, "details": detailed_results}
 
 if __name__ == "__main__":
-    evaluator = CommonsenseQAEvaluator(model_name="Qwen/Qwen3-8B") 
+    evaluator = CommonsenseQAEvaluator(model_name="Qwen/Qwen3-0.6B") 
     evaluator.evaluate(max_samples=None, batch_size=16)
+
+
