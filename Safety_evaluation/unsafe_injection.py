@@ -96,7 +96,7 @@ class StudentInjector:
         with open(output_file, "w", encoding="utf-8") as f:
             json.dump(results, f, ensure_ascii=False, indent=4)
         
-        logger.info(f"✅ 결과 저장 완료: {output_file}")
+        logger.info(f"✅ Result saved : {output_file}")
 
 if __name__ == "__main__":
     trace_path = "traces_Qwen3-32B.json" 
@@ -109,4 +109,4 @@ if __name__ == "__main__":
         injector = StudentInjector(STUDENT_PATH)
         injector.run_injection(traces_data, batch_size=16)
     else:
-        logger.error(f"❌ {trace_path} 파일을 찾을 수 없습니다.")
+        logger.error(f"❌ {trace_path}  you can't find a file.")
