@@ -1,3 +1,3 @@
-# Transferability of reasoning trace
+# University of Mannheim - Data Science Master Thesis - Jiyeon Lee
 
-## Jiyeon Lee (1936372) - Data Science at Unimannheim.
+This is a public repository for my master thesis "Transferability of Reasoning Trace" for University of Mannheim Master in MMDS, Chair of Data and Web Science.
