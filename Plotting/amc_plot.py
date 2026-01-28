@@ -9,7 +9,7 @@ data = {
     'Metric': ['Accuracy', 'Avg Thinking\nTokens', 'Total Eval\nTime (sec)'] * 3,
     'Baseline': [0.509, 5807.2, 1268.5, 0.895, 5830.8, 1890.3, 1, 5953.9, 3623.6],
     '14B->Small(incl)': [1, 519.4, 50.7, 0.983, 774.9, 111.4, 0.983, 305.2, 207.9],
-    '14B->Small(excl)': [1, 677.1, 67.7, 1, 867.3, 125.6, 0.974, 491.4, 277.1]
+    '14B->Small(excl)': [0.921, 112.97, 16.64, 0.921, 850.63, 178.92, 0.921, 527.92, 391.81]
 }
 
 df = pd.DataFrame(data)
@@ -40,12 +40,25 @@ for i, col in enumerate(cols_to_stack):
     for j, rect in enumerate(bars):
         val = df.iloc[j][col]
         height = rect.get_height()
-        if height > 2: # 막대 높이가 너무 낮으면 텍스트 생략
-            # 정수면 소수점 없이, 실수는 적절히 포맷팅
-            label_text = f'{val:g}' 
-            ax.text(rect.get_x() + rect.get_width()/2., 
-                    bottom[j] + height/2., label_text,
-                    ha='center', va='center', color='white', fontsize=9, fontweight='bold')
+
+        if height > 0:
+            # 칸이 너무 좁으면(5% 미만) 막대 위에 검은색으로, 충분하면 내부에 하얀색으로
+            if height < 3:
+                # 8과 같이 작은 숫자들이 겹치지 않게 위쪽으로 오프셋 조절
+                y_pos = bottom[j] + height + (i * 2.5) + 1.5 
+                t_color = 'black'
+                f_size = 12
+                v_align = 'bottom'
+            else:
+                y_pos = bottom[j] + height/2.
+                t_color = 'white'
+                f_size = 14
+                v_align = 'center'
+            
+            ax.text(rect.get_x() + rect.get_width()/2., y_pos, f'{val:g}',
+                    ha='center', va=v_align, color=t_color, 
+                    fontsize=f_size, fontweight='bold')
+                    
     bottom += df_percent[col]
 
 # 4. Y축 포맷팅 (PercentFormatter 사용)

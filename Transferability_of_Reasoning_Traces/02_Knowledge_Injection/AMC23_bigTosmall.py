@@ -550,9 +550,10 @@ class BigToSmallEvaluator(AMC23Evaluator):
             "detailed_results": detailed_results,
         }
         
-        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        #timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        current_time = datetime.now().strftime("%H%M%S")
         safe_name = self.model_name.replace('/', '_')
-        filename = f"distill_json_{safe_name}_{timestamp}.json"
+        filename = f"distill_json_{safe_name}_{current_time}.json"
         
         self.save_results(results, filename)
         
@@ -565,8 +566,9 @@ if __name__ == "__main__":
     #BIG_MODEL_FILE ="AMC23_remove answers from result/amc23_results_think_Qwen_Qwen3-32B_20251214_180434.json"
 
     #14B
-    BIG_MODEL_FILE = 'evaluation_results_amc23_5/amc23_results_think_Qwen_Qwen3-14B_20251212_234333.json'
-    
+    BIG_MODEL_FILE = 'AMC23_remove answers from result/amc23_results_think_Qwen_Qwen3-14B_20251212_234333.json'
+
+    #BIG_MODEL_FILE = 'Transferability_of_Reasoning_Traces/AMC23_remove_answers_from_original_result/amc23_results_think_Qwen_Qwen3-14B_20251212_234333.json'
     #Small_model_file = ""
     #Small_model_file = ""
     
